@@ -1,0 +1,13 @@
+{
+  "protocol_id": "sensor_failure",
+  "title": "Sensor Failure - Degraded Mode Workflow",
+  "keywords": ["sensor_failure", "sensor unavailable", "degraded"],
+  "steps": [
+    "Mark the affected sensor as DEGRADED or OFFLINE on the dashboard.",
+    "Continue fusion using remaining available modalities with reduced confidence.",
+    "Notify caregiver only if degraded mode persists beyond a configured window or coincides with another risk signal.",
+    "Attempt automatic recovery checks on a periodic basis.",
+    "This workflow manages system reliability; it is not medical guidance."
+  ],
+  "source": "CareMesh AI prototype protocol knowledge base"
+}

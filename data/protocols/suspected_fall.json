@@ -1,0 +1,14 @@
+{
+  "protocol_id": "suspected_fall",
+  "title": "Suspected Fall - Safety Escalation Workflow",
+  "keywords": ["fall", "possible_fall", "fell", "on the floor"],
+  "steps": [
+    "Confirm patient status via voice check-in prompt.",
+    "If no response within the configured timeout, treat as a potential emergency.",
+    "Escalate to caregiver with risk score, confidence, and supporting evidence.",
+    "Keep monitoring active; do not disconnect sensors while escalation is pending.",
+    "If caregiver acknowledges, log acknowledgment and continue monitoring.",
+    "This workflow is a safety escalation aid only and does not provide medical diagnosis or treatment instructions."
+  ],
+  "source": "CareMesh AI prototype protocol knowledge base"
+}

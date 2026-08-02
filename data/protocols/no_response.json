@@ -1,0 +1,13 @@
+{
+  "protocol_id": "no_response",
+  "title": "Patient Not Responding - Escalation Workflow",
+  "keywords": ["no_response", "not responding", "unresponsive"],
+  "steps": [
+    "Re-attempt voice check-in once.",
+    "If still no response, immediately raise severity to CRITICAL.",
+    "Notify caregiver through all configured channels (dashboard, simulated SMS/email/webhook).",
+    "Continue passive monitoring (vitals/motion) throughout the escalation.",
+    "This is a safety workflow only; it does not diagnose a medical cause for non-response."
+  ],
+  "source": "CareMesh AI prototype protocol knowledge base"
+}

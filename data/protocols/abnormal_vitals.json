@@ -1,0 +1,13 @@
+{
+  "protocol_id": "abnormal_vitals",
+  "title": "Abnormal Vitals Deviation - Monitoring Workflow",
+  "keywords": ["vitals_abnormal", "vitals_critical_deviation", "abnormal vitals"],
+  "steps": [
+    "Compare the new reading against the patient's own rolling baseline, not just generic thresholds.",
+    "If deviation is moderate, increase monitoring frequency and prompt a voice check-in.",
+    "If deviation is severe/critical, escalate to caregiver with the specific metric(s) and deviation evidence.",
+    "Never present this workflow's output as a diagnosis; it flags deviation for human follow-up only.",
+    "Continue logging readings for the historical trend view."
+  ],
+  "source": "CareMesh AI prototype protocol knowledge base"
+}

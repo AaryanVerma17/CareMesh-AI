@@ -1,0 +1,13 @@
+{
+  "protocol_id": "sos_request",
+  "title": "SOS Button Pressed - Immediate Escalation Workflow",
+  "keywords": ["sos", "sos_pressed", "panic button"],
+  "steps": [
+    "Treat every SOS press as CRITICAL regardless of concurrent sensor readings.",
+    "Skip the voice check-in step and escalate to caregiver immediately.",
+    "Display prominent CRITICAL alert on the dashboard.",
+    "Keep the escalation open until a caregiver acknowledges it.",
+    "This is a safety escalation workflow only, not a medical response protocol."
+  ],
+  "source": "CareMesh AI prototype protocol knowledge base"
+}

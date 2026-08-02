@@ -1,0 +1,44 @@
+version: "3.9"
+
+# CareMesh AI - local orchestration.
+# Runs entirely in simulation mode by default; no external services or
+# paid APIs required. Copy .env.example to .env before running.
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: caremesh-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - CAREMESH_ENV=${CAREMESH_ENV:-development}
+      - SIMULATION_MODE=${SIMULATION_MODE:-true}
+      - DATABASE_URL=sqlite:////data/caremesh.db
+      - VISION_BACKEND=${VISION_BACKEND:-simulation}
+      - LLM_PROVIDER=${LLM_PROVIDER:-mock}
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+    volumes:
+      - caremesh-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: caremesh-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+      - VITE_WS_URL=ws://localhost:8000/ws
+    depends_on:
+      - backend
+
+volumes:
+  caremesh-data:
